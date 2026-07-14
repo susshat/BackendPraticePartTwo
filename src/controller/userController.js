@@ -1,7 +1,9 @@
 import { User } from "../schema/model.js";
+import bcrypt from "bcrypt"
 
 
 export const userPost = async(req,res,next) =>{
+    req.body.password = await bcrypt.hash(req.body.password ,10);
     const result = await User.create(req.body);
     res.status(201).json({
         success:true,
@@ -46,4 +48,7 @@ export const userDelete = async(req,res,next)=>{
         result:result
     })
 }
+
+export const userLoginController = async (req,res,next)=>{}
+export const myProfileController = async (req,res,next)=>{}
     

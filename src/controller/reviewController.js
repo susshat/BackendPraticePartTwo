@@ -12,7 +12,9 @@ export const reviewPost = async(req,res,next) =>{
 }
 
 export const reviewGet =async(req,res,next)=>{
-    const result = await Review.find({});
+    const result = await Review.find({})
+    .populate("user","name")
+    .populate("product"," name price quantity");
     res.status(200).json({
         sucess:true,
         message: "Review read successfully",
@@ -22,6 +24,8 @@ export const reviewGet =async(req,res,next)=>{
 
 export const reviewGetSpecific = async (req,res,next)=>{
     const result = await Review.findById(req.params.id)
+    .populate("user","name")
+    .populate("product","name price")
      res.status(200).json({
             sucess:true,
             message: "Review read specifically",

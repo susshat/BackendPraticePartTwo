@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { userDelete, userGet, userGetSpecific, userPatch, userPost } from "../controller/userController.js";
+import { myProfileController, userDelete, userGet, userGetSpecific, userLoginController, userPatch, userPost } from "../controller/userController.js";
 
 
 const userRoute = Router()
@@ -8,6 +8,14 @@ userRoute
 .route("/")
 .post(userPost)
 .get(userGet)
+
+userRoute
+.route("/login")
+.post(userLoginController)
+
+userRoute
+.route("/my-profile")
+.post(myProfileController)
 
 userRoute
 .route("/:id")

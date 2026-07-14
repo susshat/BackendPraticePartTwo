@@ -7,13 +7,14 @@ const userSchema = Schema({
     },
     email: {
         type:String,
-        required:[true , "email is required"]
+        required:[true , "email is required"],
+        unique:true,
     },
     password: {
         type:String,
         required:[true , "pw is required"]
     },
-        profileImg: {
+    profileImg: {
         type:String,
         required:[true , "Profile image is required"]
     },
