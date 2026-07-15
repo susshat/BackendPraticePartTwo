@@ -63,3 +63,8 @@ tackle import
  error 4XX
     consfusion =>400
     notfount=>404
+
+
+token -> string that the browser generates
+
+    login -> chexk if passwords matches -> if matched -> backend generates a token that the browser saves -> browser uses token to access pages
