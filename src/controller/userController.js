@@ -1,5 +1,7 @@
-import { User } from "../schema/model.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { secrectKey } from "../constant.js";
+import { User } from "../schema/model.js";
 
 export const userPost = async (req, res, next) => {
   //here we hased the password
@@ -54,7 +56,7 @@ export const userLoginController = async (req, res, next) => {
   //here we are trying to retrive a particulat object with the specific email
   //its basically searching for a singular person data with a unique email
   const result = await User.findOne({ email: req.body.email });
-
+  console.log(result);
   if (!result) {
     //in case the email doesnt match we send error
     res.status(401).json({
@@ -78,12 +80,27 @@ export const userLoginController = async (req, res, next) => {
       });
     } else {
       //in case the password matches
+
+      const info = {
+        id: result._id,
+      };
+      const expiryInfo = { expiresIn: "30d" };
+
+      const token = jwt.sign(info, secrectKey, expiryInfo);
       res.status(200).json({
         sucess: true,
         message: "login success",
         result: result,
+        token: token,
       });
     }
   }
 };
-export const myProfileController = async (req, res, next) => {};
+export const myProfileController = async (req, res, next) => {
+  const result = await User.findById(req.id);
+  res.status(200).json({
+    success: true,
+    message: "welcome to profile",
+    result: result,
+  });
+};
