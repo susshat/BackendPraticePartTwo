@@ -68,3 +68,8 @@ tackle import
 token -> string that the browser generates
 
     login -> chexk if passwords matches -> if matched -> backend generates a token that the browser saves -> browser uses token to access pages
+    
+.env 
+    make variable in .env 
+    get variable from .env
+    what kind if variabe are places in .env

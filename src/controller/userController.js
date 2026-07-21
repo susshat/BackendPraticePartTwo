@@ -2,11 +2,20 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { secrectKey } from "../constant.js";
 import { User } from "../schema/model.js";
+import { sendEmail } from "../utils/sendMail.js";
 
 export const userPost = async (req, res, next) => {
   //here we hased the password
   req.body.password = await bcrypt.hash(req.body.password, 10);
   const result = await User.create(req.body);
+
+  sendEmail({
+    to: req.body.email,
+    subject: "Register",
+    html: `
+    <h1>Succesfully registered in our system.</h1>
+    `,
+  });
   res.status(201).json({
     success: true,
     message: "User created sucessfully",
@@ -53,7 +62,7 @@ export const userDelete = async (req, res, next) => {
 };
 
 export const userLoginController = async (req, res, next) => {
-  //here we are trying to retrive a particulat object with the specific email
+  //here we are trying to retrive a particular object with the specific email
   //its basically searching for a singular person data with a unique email
   const result = await User.findOne({ email: req.body.email });
   console.log(result);
@@ -71,6 +80,8 @@ export const userLoginController = async (req, res, next) => {
       req.body.password,
       result.password,
     );
+    console.log(req.body.password);
+    console.log(result.password);
 
     if (!checkPassword) {
       //in case the password doesnt match we send error
@@ -85,7 +96,7 @@ export const userLoginController = async (req, res, next) => {
         id: result._id,
       };
       const expiryInfo = { expiresIn: "30d" };
-
+      //here the secrect key is imported from the constant folder
       const token = jwt.sign(info, secrectKey, expiryInfo);
       res.status(200).json({
         sucess: true,

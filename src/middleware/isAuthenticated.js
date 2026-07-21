@@ -15,7 +15,7 @@ const isAuthenticated = (req, res, next) => {
     try {
       const verifiedToken = jwt.verify(token, secrectKey);
       //for example to send name we use req.name = "name", 
-      // sinc we have id in "verifiedToked.id" we use that to send id to the next middleware
+      // since we have id in "verifiedToked.id" we use that to send id to the next middleware
       req.id = verifiedToken.id;
       next();
     } catch (error) {
