@@ -8,6 +8,7 @@ import userRoute from "./src/route/userRoute.js";
 import reviewRoute from "./src/route/reviewRoute.js";
 import { port } from "./src/constant.js";
 import cors from "cors";
+import fileRoute from "./src/route/fileRoute.js";
 
 const app = express(); // here we created an express application or a backend application
 // const port = port;
@@ -34,6 +35,7 @@ app.use("/school", schoolRoute);
 app.use("/product", productRoute);
 app.use("/user", userRoute);
 app.use("/review", reviewRoute);
+app.use("/file", fileRoute);
 
 app.use("", pageNotFound);
 
